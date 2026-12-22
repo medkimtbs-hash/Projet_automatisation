@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -40,4 +39,12 @@ pipeline {
             }
         }
     }
+
+    post {
+        always {
+            archiveArtifacts artifacts: 'cypress/reports/**',
+                             allowEmptyArchive: true
+        }
+    }
 }
+
