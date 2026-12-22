@@ -138,7 +138,7 @@ Then('I should receive a successful response with status code {int}', (statusCod
         });
 
         cy.log(JSON.stringify(allBreeds[0].images, null, 2));
-
+         
         // 6. Création du classeur Excel avec ExcelJS
         const workbook = new ExcelJS.Workbook();
         const worksheet = workbook.addWorksheet('Dog Breeds');
@@ -211,10 +211,13 @@ Then('I should receive a successful response with status code {int}', (statusCod
         }).then((buffer) => {
 
             return cy.writeFile(
-                'cypress/fixtures/dog_breeds.xlsx',
-                buffer.toString('base64'),
-                'base64'
-            );
+    'cypress/fixtures/dog_breeds.xlsx',
+    buffer.toString('base64'),
+    {
+        encoding: 'base64',
+        timeout: 30000
+    }
+);
 
         }).then(() => {
 
