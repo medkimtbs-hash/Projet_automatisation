@@ -14,5 +14,9 @@
   "dependencies": {
     "exceljs": "^4.4.0",
     "xlsx": "^0.18.5"
+  },
+  "allowScripts": {
+    "cypress@16.4.0": true,
+    "esbuild@0.28.2": true
   }
 }
